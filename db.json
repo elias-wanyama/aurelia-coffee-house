@@ -1,0 +1,59 @@
+{
+  "store_info": {
+    "id": "1",
+    "name": "Aurelia Coffee House",
+    "tagline": "Every cup tells a story."
+  },
+  "coffee": [
+    {
+      "id": "1",
+      "name": "Kenyan AA",
+      "description": "Rich flavour with blackcurrant and citrus notes.",
+      "origin": "Nyeri, Kenya",
+      "price": 1500,
+      "category": "Medium Roast",
+      "stock": 30,
+      "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600"
+    },
+    {
+      "id": "2",
+      "name": "Ethiopian Yirgacheffe",
+      "description": "Floral aroma with lemon and jasmine notes.",
+      "origin": "Yirgacheffe, Ethiopia",
+      "price": 1800,
+      "category": "Light Roast",
+      "stock": 25,
+      "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600"
+    },
+    {
+      "id": "3",
+      "name": "Colombian Supremo",
+      "description": "Smooth coffee with caramel and chocolate flavours.",
+      "origin": "Huila, Colombia",
+      "price": 1600,
+      "category": "Medium Roast",
+      "stock": 20,
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+    },
+    {
+      "id": "4",
+      "name": "Brazilian Santos",
+      "description": "Mellow coffee with nutty undertones.",
+      "origin": "Santos, Brazil",
+      "price": 1400,
+      "category": "Dark Roast",
+      "stock": 18,
+      "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
+    },
+    {
+      "id": "5",
+      "name": "Guatemalan Antigua",
+      "description": "Balanced coffee with cocoa and subtle spice notes.",
+      "origin": "Antigua, Guatemala",
+      "price": 1700,
+      "category": "Medium Roast",
+      "stock": 15,
+      "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600"
+    }
+  ]
+}
