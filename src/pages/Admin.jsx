@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import API_URL from "../config";
+import API_URL from '../config'
 const emptyForm = {
   name: '',
   description: '',
@@ -16,25 +16,45 @@ function Admin() {
   const [editingId, setEditingId] = useState(null)
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  // GET: Fetch all coffee products
   useEffect(() => {
-    fetch('fetch(`${API_URL}/coffee`)')
-      .then((response) => {
-        if (!response.ok) throw new Error('Could not load products')
-        return response.json()
-      })
-      .then((data) => setCoffees(data))
-      .catch(() => setMessage('Unable to load coffee products.'))
-      .finally(() => setLoading(false))
+    async function fetchCoffees() {
+      try {
+        const response = await fetch(`${API_URL}/coffee`)
+
+        if (!response.ok) {
+          throw new Error('Could not load products')
+        }
+
+        const data = await response.json()
+        setCoffees(data)
+      } catch (error) {
+        setMessage(error.message || 'Unable to load coffee products.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchCoffees()
   }, [])
 
+  // Handle form input changes
   function handleChange(event) {
     const { name, value } = event.target
-    setForm({ ...form, [name]: value })
+
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+    }))
   }
 
+  // POST: Add a product or PATCH: Update a product
   async function handleSubmit(event) {
     event.preventDefault()
     setMessage('')
+    setSaving(true)
 
     const productData = {
       ...form,
@@ -43,8 +63,8 @@ function Admin() {
     }
 
     const url = editingId
-      ? `fetch(`${API_URL}/coffee`)/${editingId}`
-      : 'fetch(`${API_URL}/coffee`)'
+      ? `${API_URL}/coffee/${editingId}`
+      : `${API_URL}/coffee`
 
     try {
       const response = await fetch(url, {
@@ -55,7 +75,9 @@ function Admin() {
         body: JSON.stringify(productData),
       })
 
-      if (!response.ok) throw new Error('Could not save product')
+      if (!response.ok) {
+        throw new Error('Could not save product')
+      }
 
       const savedProduct = await response.json()
 
@@ -65,6 +87,7 @@ function Admin() {
             coffee.id === editingId ? savedProduct : coffee
           )
         )
+
         setMessage('Product updated successfully!')
       } else {
         setCoffees((current) => [...current, savedProduct])
@@ -74,12 +97,16 @@ function Admin() {
       setForm({ ...emptyForm })
       setEditingId(null)
     } catch (error) {
-      setMessage(error.message)
+      setMessage(error.message || 'Something went wrong.')
+    } finally {
+      setSaving(false)
     }
   }
 
+  // Load selected product into the form
   function handleEdit(coffee) {
     setEditingId(coffee.id)
+
     setForm({
       name: coffee.name,
       description: coffee.description,
@@ -93,6 +120,7 @@ function Admin() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  // DELETE: Remove a product
   async function handleDelete(id) {
     const confirmed = window.confirm(
       'Are you sure you want to delete this coffee?'
@@ -100,25 +128,40 @@ function Admin() {
 
     if (!confirmed) return
 
-    try {
-      const response = await fetch(
-        `fetch(`${API_URL}/coffee`)/${id}`,
-        { method: 'DELETE' }
-      )
+    setMessage('')
 
-      if (!response.ok) throw new Error('Could not delete product')
+    try {
+      const response = await fetch(`${API_URL}/coffee/${id}`, {
+        method: 'DELETE',
+      })
+
+      if (!response.ok) {
+        throw new Error('Could not delete product')
+      }
 
       setCoffees((current) =>
         current.filter((coffee) => coffee.id !== id)
       )
 
+      if (editingId === id) {
+        resetForm()
+      }
+
       setMessage('Product deleted successfully!')
     } catch (error) {
-      setMessage(error.message)
+      setMessage(error.message || 'Could not delete product.')
     }
   }
 
-  if (loading) return <p>Loading admin portal...</p>
+  // Reset the form
+  function resetForm() {
+    setEditingId(null)
+    setForm({ ...emptyForm })
+  }
+
+  if (loading) {
+    return <p>Loading admin portal...</p>
+  }
 
   return (
     <section className="admin-page">
@@ -131,8 +174,9 @@ function Admin() {
       <form className="admin-form" onSubmit={handleSubmit}>
         <h2>{editingId ? 'Edit Coffee' : 'Add New Coffee'}</h2>
 
-        <label>Coffee Name</label>
+        <label htmlFor="name">Coffee Name</label>
         <input
+          id="name"
           name="name"
           value={form.name}
           onChange={handleChange}
@@ -140,8 +184,9 @@ function Admin() {
           required
         />
 
-        <label>Description</label>
+        <label htmlFor="description">Description</label>
         <textarea
+          id="description"
           name="description"
           value={form.description}
           onChange={handleChange}
@@ -149,8 +194,9 @@ function Admin() {
           required
         />
 
-        <label>Origin</label>
+        <label htmlFor="origin">Origin</label>
         <input
+          id="origin"
           name="origin"
           value={form.origin}
           onChange={handleChange}
@@ -158,8 +204,9 @@ function Admin() {
           required
         />
 
-        <label>Price (KES)</label>
+        <label htmlFor="price">Price (KES)</label>
         <input
+          id="price"
           type="number"
           name="price"
           value={form.price}
@@ -168,8 +215,9 @@ function Admin() {
           required
         />
 
-        <label>Roast Category</label>
+        <label htmlFor="category">Roast Category</label>
         <input
+          id="category"
           name="category"
           value={form.category}
           onChange={handleChange}
@@ -177,8 +225,9 @@ function Admin() {
           required
         />
 
-        <label>Stock Quantity</label>
+        <label htmlFor="stock">Stock Quantity</label>
         <input
+          id="stock"
           type="number"
           name="stock"
           value={form.stock}
@@ -187,8 +236,9 @@ function Admin() {
           required
         />
 
-        <label>Image URL</label>
+        <label htmlFor="image">Image URL</label>
         <input
+          id="image"
           type="url"
           name="image"
           value={form.image}
@@ -197,49 +247,68 @@ function Admin() {
           required
         />
 
-        <button type="submit" className="admin-submit">
-          {editingId ? 'Save Changes' : 'Add Coffee'}
+        <button
+          type="submit"
+          className="admin-submit"
+          disabled={saving}
+        >
+          {saving
+            ? 'Saving...'
+            : editingId
+              ? 'Save Changes'
+              : 'Add Coffee'}
         </button>
 
         {editingId && (
           <button
             type="button"
             className="cancel-button"
-            onClick={() => {
-              setEditingId(null)
-              setForm({ ...emptyForm })
-            }}
+            onClick={resetForm}
           >
             Cancel Editing
           </button>
         )}
 
-        {message && <p className="admin-message">{message}</p>}
+        {message && (
+          <p className="admin-message" role="status">
+            {message}
+          </p>
+        )}
       </form>
 
       <div className="admin-products">
         <h2>Current Coffee Products ({coffees.length})</h2>
 
-        {coffees.map((coffee) => (
-          <article className="admin-product" key={coffee.id}>
-            <div>
-              <h3>{coffee.name}</h3>
-              <p>{coffee.origin}</p>
-              <p>KSh {coffee.price.toLocaleString()}</p>
-              <p>Stock: {coffee.stock}</p>
-            </div>
+        {coffees.length === 0 ? (
+          <p>No coffee products available.</p>
+        ) : (
+          coffees.map((coffee) => (
+            <article className="admin-product" key={coffee.id}>
+              <div>
+                <h3>{coffee.name}</h3>
+                <p>{coffee.origin}</p>
+                <p>KSh {Number(coffee.price).toLocaleString()}</p>
+                <p>Stock: {coffee.stock}</p>
+              </div>
 
-            <div className="admin-actions">
-              <button onClick={() => handleEdit(coffee)}>
-                Edit
-              </button>
+              <div className="admin-actions">
+                <button
+                  type="button"
+                  onClick={() => handleEdit(coffee)}
+                >
+                  Edit
+                </button>
 
-              <button onClick={() => handleDelete(coffee.id)}>
-                Delete
-              </button>
-            </div>
-          </article>
-        ))}
+                <button
+                  type="button"
+                  onClick={() => handleDelete(coffee.id)}
+                >
+                  Delete
+                </button>
+              </div>
+            </article>
+          ))
+        )}
       </div>
     </section>
   )

@@ -1,18 +1,22 @@
+
 import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import API_URL from "../config";
+
 function Products() {
   const [coffees, setCoffees] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // GET: Fetch coffee products from the backend
   useEffect(() => {
     fetch(`${API_URL}/coffee`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch coffee products");
         }
+
         return response.json();
       })
       .then((data) => setCoffees(data))
@@ -20,6 +24,7 @@ function Products() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Filter coffee products based on search input
   const filteredCoffees = coffees.filter((coffee) => {
     const search = searchTerm.toLowerCase();
 
@@ -30,8 +35,13 @@ function Products() {
     );
   });
 
-  if (loading) return <p>Loading our coffee collection...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) {
+    return <p>Loading our coffee collection...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
 
   return (
     <section className="featured">
