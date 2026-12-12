@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-
+import API_URL from "../config";
 function Products() {
   const [coffees, setCoffees] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -8,7 +8,7 @@ function Products() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:3001/coffee")
+    fetch(`${API_URL}/coffee`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch coffee products");

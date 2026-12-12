@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-
+import API_URL from "../config";
 const emptyForm = {
   name: '',
   description: '',
@@ -16,9 +16,8 @@ function Admin() {
   const [editingId, setEditingId] = useState(null)
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
-
   useEffect(() => {
-    fetch('http://localhost:3001/coffee')
+    fetch('fetch(`${API_URL}/coffee`)')
       .then((response) => {
         if (!response.ok) throw new Error('Could not load products')
         return response.json()
@@ -44,8 +43,8 @@ function Admin() {
     }
 
     const url = editingId
-      ? `http://localhost:3001/coffee/${editingId}`
-      : 'http://localhost:3001/coffee'
+      ? `fetch(`${API_URL}/coffee`)/${editingId}`
+      : 'fetch(`${API_URL}/coffee`)'
 
     try {
       const response = await fetch(url, {
@@ -103,7 +102,7 @@ function Admin() {
 
     try {
       const response = await fetch(
-        `http://localhost:3001/coffee/${id}`,
+        `fetch(`${API_URL}/coffee`)/${id}`,
         { method: 'DELETE' }
       )
 
