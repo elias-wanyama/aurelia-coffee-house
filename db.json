@@ -54,6 +54,17 @@
       "category": "Medium Roast",
       "stock": 15,
       "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600"
+    },
+    {
+      "name": "American",
+      "description": "Made in America",
+      "origin": "America",
+      "price": 1200,
+      "category": "Medium Roast",
+      "stock": 3,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ371SS5XmC5_kAu8ROcz6n0txSgeJXEWJVeZexDnfyIb4AGNEB4k-E8eer&s=10",
+      "id": "irEIBG5Qz8c"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

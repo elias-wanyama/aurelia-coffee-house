@@ -1,3 +1,2 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
-
+const API_URL = "https://aurelia-coffee-backend.vercel.app";
 export default API_URL;

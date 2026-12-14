@@ -11,7 +11,7 @@ function Products() {
 
   // GET: Fetch coffee products from the backend
   useEffect(() => {
-    fetch(`${API_URL}/coffee`)
+   fetch(`${API_URL}/coffee`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch coffee products");
